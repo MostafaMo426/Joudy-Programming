@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الهيكلية ثلاثية الطبقات وآليات الاتصال في تطبيقات الويب — رحلة الطلب</title>
+<meta name="description" content="رحلة طلب واحد من المتصفح إلى قاعدة البيانات وعودته: الطبقات الثلاث، وقواعدها، وآليات الاتصال، بأربعة أبحاث مدرسية.">
+<meta name="color-scheme" content="dark light">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#journey">تخطَّ إلى الرحلة</a>
+
+<header class="hdr">
+  <div class="hdr-in">
+    <a class="brand" href="#top"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span> رحلة الطلب</a>
+    <span class="hdr-sp"></span>
+    <button class="icon-btn" type="button" id="themeBtn" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      <span class="lbl">ليلي</span>
+    </button>
+  </div>
+  <div class="pbar" aria-hidden="true"><i id="pbar"></i></div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-in">
+      <p class="kicker">بحث مدرسي جماعي · مادة البرمجة</p>
+      <h1>طلب واحد، <em>ثلاث طبقات</em>،<br>ورحلة تستحق أن تُرى</h1>
+      <p class="lede">في كل مرة تفتح فيها بوابة المدرسة لتقرأ درجاتك، هناك برنامج يعمل في ثلاثة أماكن مختلفة في الوقت نفسه. هذه الرحلة تتبع طلبًا واحدًا من المتصفح إلى قاعدة البيانات وعودته، وتشرح في الطريق لماذا وُضعت هذه الحدود، وبأي آلية تتحدث الطبقات.</p>
+      <ul class="chips">
+        <li>جودي كريم ابراهيم عبدالكريم</li> <li>نورهان حسام مهدي علي الخواص</li> <li>مريم اسامة يحيى</li> <li>حلا أيمن عبدالله سعد</li>
+      </ul>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#journey">ابدأ الرحلة</a>
+        <a class="btn btn-ghost" href="#chapters">اقرأ البحث كاملًا</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="journey">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-tag">الرحلة · ثماني خطوات</p>
+        <h2>كيف يعبر طلب واحد من المتصفح إلى قاعدة البيانات</h2>
+        <p class="sub">طالب يفتح بوابة المدرسة ويطلب درجاته. كل خطوة من الورقة نفسها، بترتيب تطبيق حقيقي: من ضغطة «تسجيل الدخول» إلى الدرجات على الشاشة.</p>
+      </div>
+      <div class="journey">
+        <div class="flow">
+          <div class="flow-head"><span>المسار</span><b>الخطوة <span id="stepNum">1</span> من <span id="stepTotal">8</span></b></div>
+          <div class="lanes">
+            <div class="tier" data-tier="pres"><p class="t-k">الطبقة ١ · العرض</p><p class="t-n">المتصفح</p><p class="t-d">يعرض ويستمع، ويحوّل فعل المستخدم إلى طلب</p><div class="packet" dir="ltr"></div></div>
+            <div class="wire" id="wire-pa" aria-hidden="true"><i></i></div>
+            <div class="tier is-app" data-tier="app"><p class="t-k">الطبقة ٢ · التطبيقات</p><p class="t-n">الخادم</p><p class="t-d">يقرّر ما هو مسموح، ويحسب الإجابة</p><div class="packet" dir="ltr"></div></div>
+            <div class="wire" id="wire-ad" aria-hidden="true"><i></i></div>
+            <div class="tier is-data" data-tier="data"><p class="t-k">الطبقة ٣ · البيانات</p><p class="t-n">قاعدة البيانات</p><p class="t-d">تحفظ وتتذكّر، وتجيب بسرعة</p><div class="packet" dir="ltr"></div></div>
+          </div>
+        </div>
+        <div class="panel">
+          <p class="step-count">الخطوة <b id="stepCountWrap"><span id="stepNum2">1</span></b></p>
+          <h3 class="step-title" id="stepTitle">—</h3>
+          <p class="step-text" id="stepText">—</p>
+          <div class="meta-rows">
+            <div class="meta-row"><span class="k">ما ينتقل</span><span class="v"><code id="stepPayload">—</code></span></div>
+            <div class="meta-row"><span class="k">القاعدة</span><span class="v" id="stepRule">—</span></div>
+            <div class="meta-row"><span class="k">من بحث</span><span class="v" id="stepWho">—</span></div>
+          </div>
+          <div class="controls">
+            <button class="cbtn" type="button" id="prevBtn" aria-label="الخطوة السابقة">›</button>
+            <div class="dots" id="stepDots"></div>
+            <button class="cbtn" type="button" id="nextBtn" aria-label="الخطوة التالية">‹</button>
+          </div>
+          <p class="hint">استخدم السهمين ← → على الكيبورد أيضًا</p>
+          <p class="live" id="stepLive" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="rules">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-tag">اكسر القاعدة</p>
+        <h2>أربعة أخطاء شائعة، وما يحدث عندها</h2>
+        <p class="sub">حدّ الطبقة هو أكثر مكان يخطئ فيه من يبني تطبيق ويب، لا وسطها. اختر خطأً لترى ما ينكسر وما هو الصواب.</p>
+      </div>
+      <div class="rules-grid" role="tablist" aria-label="أمثلة على كسر القواعد">
+<button class="rtab" type="button" role="tab" aria-selected="true" aria-controls="rp0" id="rt0"><b>المتصفح يرسل <bdi dir="ltr">SQL</bdi> إلى قاعدة البيانات</b><span>قاعدة ٢</span></button>
+<button class="rtab" type="button" role="tab" aria-selected="false" aria-controls="rp1" id="rt1"><b>الفحص يحدث في المتصفح فقط</b><span>قاعدة الفحص</span></button>
+<button class="rtab" type="button" role="tab" aria-selected="false" aria-controls="rp2" id="rt2"><b>طلب <bdi dir="ltr">GET</bdi> يغيّر بيانات</b><span>قاعدة <bdi dir="ltr">GET</bdi></span></button>
+<button class="rtab" type="button" role="tab" aria-selected="false" aria-controls="rp3" id="rt3"><b>كوكي يعيش للأبد ويحمل كل شيء</b><span>قاعدة الجلسة</span></button>
+</div>
+<div class="rpanel on" id="rp0" role="tabpanel" aria-labelledby="rt0"><div class="card rbody">
+<div class="rtext"><span class="tag bad">ما الذي يُكسر: القفز فوق الطبقة الوسطى</span><h3>المتصفح يرسل <bdi dir="ltr">SQL</bdi> إلى قاعدة البيانات</h3><p>هذا أول ما يخالفه الطلاب. الطبقات غير المتجاورة لا تتحدث مع بعضها، وطبقة العرض لا تصل إلى البيانات إلا عبر طبقة المنطق.</p><blockquote class="quote">يجب ألا يرسل المتصفح جملة <bdi dir="ltr">SQL</bdi> إلى قاعدة البيانات أبدًا. فطبقة العرض تصل إلى البيانات فقط عبر طبقة المنطق.<cite>البحث الثالث، القاعدة الثانية [<bdi dir="ltr">1]</bdi></cite></blockquote><p style="margin-top:12px"><span class="tag good">الصواب</span><br>الصواب: العرض يرسل طلبًا إلى التطبيقات، والتطبيقات وحدها تعرف كيف تسأل قاعدة البيانات.</p></div>
+<div class="mini"><div class="mini-row"><div class="mini-box bad">العرض</div><span class="mini-arrow bad">⟶</span><div class="mini-box">التطبيقات</div><span class="mini-arrow">⟶</span><div class="mini-box bad">البيانات</div></div><p class="mini-note">سهم مباشر من العرض إلى البيانات، وطبقة التطبيقات خارج الطريق.</p></div>
+</div></div>
+<div class="rpanel" id="rp1" role="tabpanel" aria-labelledby="rt1"><div class="card rbody">
+<div class="rtext"><span class="tag bad">ما الذي يُكسر: الخادم يثق بالمتصفح</span><h3>الفحص يحدث في المتصفح فقط</h3><p>كل ما يرسله المتصفح يمكن للمستخدم أن يغيّره، فالقيم الموجودة في الرابط يمكن تعديلها وإعادة إرسالها. الفحص في الصفحة راحة للمستخدم لا أمان.</p><blockquote class="quote">يمكن للمتصفح أن يفحص النموذج ليوفّر على المستخدم رحلة إلى الخادم، لكن الفحص الحقيقي يجب أن يحدث في طبقة التطبيقات.<cite>البحث الثاني، تحذير المتصفح [<bdi dir="ltr">5]</bdi></cite></blockquote><p style="margin-top:12px"><span class="tag good">الصواب</span><br>الصواب: الفحص الحقيقي في طبقة التطبيقات، وفحص الصفحة مجرد تلميح للمستخدم.</p></div>
+<div class="mini"><div class="mini-row"><div class="mini-box bad">العرض<br><small>فحص في المتصفح</small></div><span class="mini-arrow bad">⟶</span><div class="mini-box bad">التطبيقات<br><small>بلا فحص</small></div><span class="mini-arrow">⟶</span><div class="mini-box">البيانات</div></div><p class="mini-note">المستخدم يستطيع تعديل ما يرسله، فيصل الطلب إلى الخادم كما أراد هو.</p></div>
+</div></div>
+<div class="rpanel" id="rp2" role="tabpanel" aria-labelledby="rt2"><div class="card rbody">
+<div class="rtext"><span class="tag bad">ما الذي يُكسر: تغيير بلا قصد</span><h3>طلب <bdi dir="ltr">GET</bdi> يغيّر بيانات</h3><p>الرابط يمكن نسخه ولصقه وإعادة إرساله، وطلب <bdi dir="ltr">GET</bdi> يُفترض أنه لا يغيّر شيئًا. استخدامه للتغيير يجعل كل زيارة قابلة لتغيير البيانات.</p><blockquote class="quote">لا يُستخدم طلب <bdi dir="ltr">GET</bdi> أبدًا لتغيير بيانات على الخادم.<cite>البحث الثاني، تحذير المتصفح [<bdi dir="ltr">5]</bdi></cite></blockquote><p style="margin-top:12px"><span class="tag good">الصواب</span><br>الصواب: <bdi dir="ltr">GET</bdi> للقراءة، و<bdi dir="ltr">POST</bdi> أو <bdi dir="ltr">PUT</bdi> أو <bdi dir="ltr">PATCH</bdi> أو <bdi dir="ltr">DELETE</bdi> للتغيير، كما في تسجيل الدخول وطلب الدرجات.</p></div>
+<div class="mini"><div class="mini-row"><div class="mini-box">العرض</div><span class="mini-arrow bad">GET يعدّل</span><div class="mini-box bad">التطبيقات</div><span class="mini-arrow">⟶</span><div class="mini-box">البيانات</div></div><p class="mini-note">رابط يمكن نسخه وإعادة إرساله، فيتغيّر شيء بلا قصد.</p></div>
+</div></div>
+<div class="rpanel" id="rp3" role="tabpanel" aria-labelledby="rt3"><div class="card rbody">
+<div class="rtext"><span class="tag bad">ما الذي يُكسر: مفتاح بلا نهاية</span><h3>كوكي يعيش للأبد ويحمل كل شيء</h3><p>الكوكي مفتاح وليس البيانات نفسها، وجلسة لا تنتهي تعني أن المفتاح المسروق يبقى صالحًا للدخول مكان صاحبه.</p><blockquote class="quote">الكوكي مفتاح وليس البيانات نفسها، ولهذا يجب أن تنتهي صلاحية الجلسة.<cite>البحث الرابع، الجلسات والكوكيز</cite></blockquote><p style="margin-top:12px"><span class="tag good">الصواب</span><br>الصواب: مفتاح قصير العمر يُستبدل عند انتهائه، والبيانات تبقى في طبقة البيانات.</p></div>
+<div class="mini"><div class="mini-row"><div class="mini-box">العرض</div><span class="mini-arrow">⟶</span><div class="mini-box bad">التطبيقات<br><small>جلسة بلا نهاية</small></div><span class="mini-arrow">⟶</span><div class="mini-box">البيانات</div></div><p class="mini-note">مفتاح لا ينتهي يعني أن من نسخه يدخل مكان صاحبه.</p></div>
+</div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="choose">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-tag">أي آلية أختار</p>
+        <h2>الاختيار يبدأ من الحاجة، لا من اسم التقنية</h2>
+        <p class="sub">من الجدول الأول في البحث الرابع. اختر ما تحتاجه لترى الآلية المناسبة وتكلفتها.</p>
+      </div>
+      <div class="choose"><button class="need" type="button" aria-pressed="true">صفحة تُقرأ مرة واحدة</button>
+<button class="need" type="button" aria-pressed="false">واجهة <bdi dir="ltr">API</bdi> عامة للقراءة والكتابة</button>
+<button class="need" type="button" aria-pressed="false">إبقاء المستخدم مسجلًا للدخول</button>
+<button class="need" type="button" aria-pressed="false">شاشة تتحدث باستمرار</button>
+<button class="need" type="button" aria-pressed="false">استدعاء متكرر بين خدمتين</button>
+<button class="need" type="button" aria-pressed="false">شاشة تحتاج حقولًا محددة</button></div>
+      <div class="result">
+        <div class="result-top"><span class="tag good">الآلية المناسبة</span><h3 class="result-name" id="mName">—</h3></div>
+        <p class="result-why" id="mWhy">—</p>
+        <dl class="facts">
+          <div class="fact"><dt>من يتحدث أولًا</dt><dd id="mFirst">—</dd></div>
+          <div class="fact"><dt>ما ينتقل</dt><dd id="mTransfer">—</dd></div>
+          <div class="fact"><dt>الأفضل لـ</dt><dd id="mBest">—</dd></div>
+          <div class="fact"><dt>التكلفة</dt><dd id="mCost">—</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="chapters">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-tag">الفصول</p>
+        <h2>البحث كاملًا، بأربعة أبحاث فردية</h2>
+        <p class="sub">المقدمة المشتركة، ثم بحث كل طالبة بسؤاله، ثم الخاتمة والمراجع. النص كما في الورقة.</p>
+      </div>
+      <article class="chapter" id="intro" data-accent="violet">
+<div class="who"><span class="who-n">م</span><div><p class="who-k">المقدمة المشتركة</p></div></div>
+<h2 class="chapter-t">المقدمة</h2>
+<div class="chapter-body">
+<p>في كل مرة تفتح فيها بوابة المدرسة لتقرأ درجاتك، أو تطلب طعامًا، أو تشاهد فيديو، هناك برنامج يجيبك. وهذا البرنامج لا يوجد في مكان واحد تقريبًا. الجزء الذي تراه يعمل داخل المتصفح، والجزء الذي يتخذ القرارات يعمل على خادم في مكان آخر، والجزء الذي يتذكّر يعمل داخل قاعدة بيانات. تقسيم البرنامج إلى هذه الأجزاء الثلاثة يُسمّى الهيكلية ثلاثية الطبقات (<bdi dir="ltr">Three-Tier Architecture</bdi>)، والطريقة التي تتحدث بها هذه الأجزاء هي التي تحدد ما إذا كان البرنامج سريعًا وآمنًا وسهل التعديل.</p>
+<p>تعرض هذه الورقة معنى الطبقة (<bdi dir="ltr">Tier</bdi>) وسبب تقسيم التطبيق إليها، ثم تنظر في كل طبقة من الطبقات الثلاث على حدة: ما ينتمي إليها وما يجب ألا يوجد فيها. بعد ذلك تشرح القواعد التي تجعل هذا التقسيم مفيدًا فعلًا، ثم آليات الاتصال التي تستخدمها الطبقات: طلب <bdi dir="ltr">HTTP</bdi> واستجابته، و<bdi dir="ltr">REST</bdi>، والجلسات والكوكيز، و<bdi dir="ltr">WebSocket</bdi>، و<bdi dir="ltr">RPC</bdi> و<bdi dir="ltr">gRPC</bdi>، مع إشارة قصيرة إلى <bdi dir="ltr">GraphQL.</bdi> وتتابع بعد ذلك طلبًا واحدًا من الهاتف إلى قاعدة البيانات وعودته، وتقارن بين الآليات، وتنتهي بمزايا هذا التصميم وحدوده.</p>
+<p>وبعد هذه المقدمة المشتركة يأتي البحث في أربعة أبحاث فردية، لكل طالبة واحد منها. تسأل الأولى ما الطبقة، ولماذا يُقسَّم التطبيق إليها. وتفتح الثانية الطبقات الثلاث واحدة واحدة، وتسأل في كل واحدة: ما مهمتها، وما الذي يجب ألا يوجد فيها. وتستخرج الثالثة القواعد التي تجعل التقسيم مجديًا، وتعرض بروتوكول <bdi dir="ltr">HTTP</bdi> الذي تحمل به الطبقات طلباتها، ثم تتابع طلبًا واحدًا من المتصفح إلى قاعدة البيانات وعودة. وتكمل الرابعة بقية آليات الاتصال: <bdi dir="ltr">REST</bdi>، والجلسات والكوكيز، و<bdi dir="ltr">WebSocket</bdi>، و<bdi dir="ltr">RPC</bdi> و<bdi dir="ltr">gRPC</bdi>، و<bdi dir="ltr">GraphQL</bdi>، وتقارن بينها في جدول واحد. وتأتي الخاتمة المشتركة بعد ذلك بنتائج البحث وتوصياته.</p>
+</div></article>
+<article class="chapter" id="r1" data-accent="amber">
+<div class="who"><span class="who-n">١</span><div><p class="who-k">الطالبة الأولى</p><p class="who-name">جودي كريم ابراهيم عبدالكريم</p><p class="who-q">لماذا نقسّم التطبيق إلى طبقات بدل أن نبنيه كله في مكان واحد؟</p></div></div>
+<h2 class="chapter-t">البحث الأول: ما هي الطبقة، ولماذا يُقسَّم التطبيق إليها</h2>
+<div class="chapter-body">
+<p>يبدأ هذا البحث الفردي من أبسط سؤال في الموضوع: ما الذي نعنيه بكلمة طبقة، ولماذا يُقسَّم التطبيق الواحد إلى أجزاء تعمل في أماكن مختلفة؟ والجواب عن هذا السؤال هو الذي يجعل ما يأتي بعده مفهومًا، لأن بقية البحث ليست إلا وصفًا لما يحدث داخل هذه الأجزاء وبينها.</p>
+<p>الطبقة (<bdi dir="ltr">Tier</bdi>) هي أحد الأجزاء المنفصلة في التطبيق، حيث يؤدي كل جزء مهمة واحدة ويمكن أن يعمل على جهاز مستقل. وتوضح محاضرات مقرر برمجة الويب في جامعة تورونتو الفرق بدقة: الطبقة (<bdi dir="ltr">Tier</bdi>) فصل مادي، أما الطبقة المنطقية (<bdi dir="ltr">Layer</bdi>) فهي فصل منطقي <a class="cite" dir="ltr" href="#ref-1"><bdi dir="ltr">[1]</bdi></a>. كثيرًا ما يُستخدم المصطلحان وكأنهما شيء واحد، لكن الطبقة تتعلق بمكان تشغيل الكود.</p>
+<p>ولفهم أهمية هذا التقسيم، من المفيد أن نبدأ من الشكل الذي يسبقه.</p>
+<p>في التطبيق أحادي الطبقة يكون كل شيء على جهاز واحد: الشاشة، والقواعد، والبيانات. هذا بسيط في الكتابة وسريع في التجربة، لكن المحاضرات نفسها تذكر ثلاث تكاليف له. التوسّع صعب لأن معالجًا واحدًا يقوم بكل العمل. والانتقال إلى جهاز آخر قد يعني إعادة كتابة كل شيء. وتغيير جزء واحد يفرض تغييرات في بقية الأجزاء لأن لا شيء منفصل عن غيره <a class="cite" dir="ltr" href="#ref-1"><bdi dir="ltr">[1]</bdi></a>.</p>
+<p>وفي التطبيق ثنائي الطبقات تنتقل قاعدة البيانات إلى خادم مستقل. ويحتفظ العميل بالشاشة والقواعد ويتحدث مع قاعدة البيانات مباشرة. يصبح استبدال قاعدة البيانات بأخرى أسهل، لكن الشاشة تظل مرتبطة بالقواعد، ويتحمّل الخادم حملًا ثقيلًا، وقد تزدحم الشبكة <a class="cite" dir="ltr" href="#ref-1"><bdi dir="ltr">[1]</bdi></a>. كما أن التصاميم ثنائية الطبقات تميل إلى خدمة عدد محدود نسبيًا من المستخدمين، ولهذا لا تُستخدم في التطبيقات ذات الجمهور الكبير <a class="cite" dir="ltr" href="#ref-2"><bdi dir="ltr">[2]</bdi></a>.</p>
+<p>أما التطبيق ثلاثي الطبقات فيضيف خادمًا في المنتصف. وتحصل طبقة العرض، وطبقة التطبيقات، وطبقة البيانات، كل منها على طبقتها الخاصة، ويمكن لكل طبقة أن تعمل على جهاز مختلف <a class="cite" dir="ltr" href="#ref-1"><bdi dir="ltr">[1]</bdi></a>. ويصف موقع <bdi dir="ltr">LibreTexts</bdi> الأثر: الطبقة الإضافية تجعل توسيع النظام أسهل بكثير، وتحسّن الأداء، وتقدم بنية مرنة قابلة لإعادة الاستخدام، كما يصبح نقل كود التطبيق إلى منصات أخرى أسهل <a class="cite" dir="ltr" href="#ref-2"><bdi dir="ltr">[2]</bdi></a>. ويصف درس <bdi dir="ltr">Oracle</bdi> الخاص بمنصة <bdi dir="ltr">Java EE</bdi> الشكل نفسه من الطرف الآخر: طبقة عميل ترسل الطلبات، وطبقة وسطى تتعامل وظائفها التجارية مع تلك الطلبات، وطبقة بيانات تحفظ البيانات في مخزن دائم <a class="cite" dir="ltr" href="#ref-3"><bdi dir="ltr">[3]</bdi></a>.</p>
+<p>وهناك طريقة بسيطة لتصوّر الأمر. في المطعم يقرأ الزبون قائمة الطعام ويطلب (طبقة العرض)، وينقل النادل الطلب إلى المطبخ ويعود بالطبق (طبقة التطبيقات)، ويحفظ المخزن المكوّنات (طبقة البيانات). الزبون لا يدخل المخزن أبدًا، والمخزن لا يعرف شكل الزبون.</p>
+<p>فلماذا نقسم أصلًا؟ تذكر المصادر ثلاثة أسباب. كل جزء يمكن أن يبنيه الشخص المتمكن منه: مصمم الويب يبني العرض، ومهندس البرمجيات يكتب المنطق، ومسؤول قواعد البيانات يصمم نموذج البيانات <a class="cite" dir="ltr" href="#ref-1"><bdi dir="ltr">[1]</bdi></a>. ويمكن بناء الطبقات في الوقت نفسه لأن الفرق لا تحتاج إلا إلى الاتفاق على الاستدعاءات بينها <a class="cite" dir="ltr" href="#ref-4"><bdi dir="ltr">[4]</bdi></a>. وأي تغيير في المنصة يؤثر فقط على الطبقة التي تعمل على تلك المنصة <a class="cite" dir="ltr" href="#ref-1"><bdi dir="ltr">[1]</bdi></a>.</p>
+<p>المزايا هي التي تسميها المصادر. كل طبقة مستقلة، فالصيانة أسهل، ويمكن إعادة استخدام المكوّنات، ويمكن توزيع العمل بين مصمم ومبرمج ومسؤول قواعد بيانات <a class="cite" dir="ltr" href="#ref-1"><bdi dir="ltr">[1]</bdi></a>. والنظام يتوسّع أفضل من التصميم ثنائي الطبقات، لأن الطبقة المزدحمة يمكن أن تُمنح أجهزة أكثر دون المساس بغيرها <a class="cite" dir="ltr" href="#ref-2"><bdi dir="ltr">[2]</bdi></a>. والكود أسهل في النقل إلى منصة أخرى <a class="cite" dir="ltr" href="#ref-2"><bdi dir="ltr">[2]</bdi></a>. وقاعدة البيانات غير قابلة للوصول من المتصفح، لأن الطريق الوحيد إليها يمر عبر طبقة التطبيقات <a class="cite" dir="ltr" href="#ref-1"><bdi dir="ltr">[1]</bdi></a>.</p>
+<p>والحدود حقيقية بالقدر نفسه. فكل حد بين طبقتين هو استدعاء عبر الشبكة، واستدعاءات الشبكة تضيف تأخيرًا، فالطلب الذي يعبر حدين أبطأ من استدعاء دالة داخل برنامج واحد. وهناك أجهزة أكثر للتشغيل والمراقبة والدفع، ويذكر موقع <bdi dir="ltr">LibreTexts</bdi> التكلفة كأحد العوامل التي تحدد اختيار البنية <a class="cite" dir="ltr" href="#ref-2"><bdi dir="ltr">[2]</bdi></a>. وكل حد يحتاج واجهة يتفق عليها الطرفان، ويجب أن تبقى هذه الواجهة مستقرة مع نمو التطبيق. والقواعد نفسها ليست تلقائية: فتطبيق ثلاثي الطبقات مكتوب فيه <bdi dir="ltr">SQL</bdi> داخل <bdi dir="ltr">JavaScript</bdi> في الصفحة يبقى بناءً سيئًا، لكنه يبدو منظمًا فقط. فالهيكلية تحدد أين تعيش الأجزاء، ولا تحدد ما إذا كان الكود داخلها جيدًا.</p>
+<figure class="fig"><img src="assets/fig-tier-overview.png" alt="مخطط من ثلاث طبقات: طبقة العرض أعلى، وطبقة المنطق في الوسط، وطبقة البيانات في الأسفل مع قاعدة بيانات ومخزن، وأسهم حمراء تمثل طلبًا يصعد وينزل بينها." width="1280"><figcaption><b>الشكل <bdi dir="ltr">1:</bdi> تطبيق ثلاثي الطبقات: طبقة العرض، وطبقة المنطق، وطبقة البيانات، وطلب واحد يمرّ بينها.</b><span>المصدر: ويكيميديا كومنز، «<bdi dir="ltr">Overview of a three-tier application</bdi>» لـ <bdi dir="ltr">Bartledan</bdi>، ملكية عامة.</span></figcaption></figure>
+<p>وبهذا يصبح السؤال التالي طبيعيًا: إذا كانت الطبقات ثلاثًا، فما الذي ينتمي إلى كل واحدة منها، وما الذي يجب ألا يوجد فيها أبدًا؟ وهذا موضوع البحث الفردي الثاني.</p>
+</div></article>
+<article class="chapter" id="r2" data-accent="teal">
+<div class="who"><span class="who-n">٢</span><div><p class="who-k">الطالبة الثانية</p><p class="who-name">نورهان حسام مهدي علي الخواص</p><p class="who-q">ما مهمة كل طبقة من الطبقات الثلاث، وما الذي يجب ألا يوجد فيها؟</p></div></div>
+<h2 class="chapter-t">البحث الثاني: الطبقات الثلاث: العرض والتطبيقات والبيانات</h2>
+<div class="chapter-body">
+<p>ينتقل هذا البحث من فكرة التقسيم إلى تفاصيله، فيفتح الطبقات الثلاث واحدة واحدة، ويسأل في كل طبقة سؤالين: ما مهمتها، وما الذي يجب ألا يوجد فيها؟ والسؤال الثاني هو الأهم عمليًا، لأن أكثر أخطاء بناء تطبيق ويب تحدث عند حدّ الطبقة لا في وسطها.</p>
+<h3>طبقة العرض</h3>
+<p>طبقة العرض (<bdi dir="ltr">Presentation Tier</bdi>) هي كل ما يراه المستخدم ويلمسه. وفي تطبيق الويب هي المتصفح: تُكتب الصفحة بلغة <bdi dir="ltr">HTML</bdi> و<bdi dir="ltr">CSS</bdi>، وتصبح تفاعلية بفضل <bdi dir="ltr">JavaScript</bdi>، ثم يرسمها المتصفح <a class="cite" dir="ltr" href="#ref-4"><bdi dir="ltr">[4]</bdi></a>. وتُوصف طبقة العرض بأنها الغلاف البصري حول الوظائف: تُعرض داخل متصفح، ولا تقوم بالحساب ولا بتخزين البيانات واسترجاعها <a class="cite" dir="ltr" href="#ref-4"><bdi dir="ltr">[4]</bdi></a>. ومهمتها أن تعرض النتائج وأن تحوّل ما يفعله المستخدم إلى طلب ترسله إلى الطبقات التي خلفها.</p>
+<p>وما يجب ألا يوجد فيها: قواعد العمل، وأي وصول مباشر إلى قاعدة البيانات. وتذكر محاضرات تورونتو الأمر مرة لكل منهما: يجب ألا تحتوي طبقة العرض على منطق العمل ولا على كود الوصول إلى البيانات <a class="cite" dir="ltr" href="#ref-1"><bdi dir="ltr">[1]</bdi></a>.</p>
+<p>وهنا تحذير مهم. كل ما يرسله المتصفح يمكن للمستخدم أن يغيّره. ويشير موقع <bdi dir="ltr">MDN</bdi> إلى أن القيم الموجودة في الرابط يمكن تعديلها وإعادة إرسالها، ولهذا لا يُستخدم طلب <bdi dir="ltr">GET</bdi> أبدًا لتغيير بيانات على الخادم <a class="cite" dir="ltr" href="#ref-5"><bdi dir="ltr">[5]</bdi></a>. لذلك يمكن للمتصفح أن يفحص النموذج ليوفّر على المستخدم رحلة إلى الخادم، لكن الفحص الحقيقي يجب أن يحدث في طبقة التطبيقات.</p>
+<h3>طبقة التطبيقات</h3>
+<p>طبقة التطبيقات (<bdi dir="ltr">Application Tier</bdi>)، وتُسمى أيضًا طبقة المنطق أو الطبقة الوسطى، هي مكان وجود القواعد. تستقبل الطلب، وتقرر ما هو مسموح، وتحسب الإجابة، وتطلب من طبقة البيانات ما تحتاجه. وتعرفها محاضرات تورونتو بأنها مجموعة قواعد معالجة المعلومات، وتشير إلى أنها تستطيع خدمة عدد كبير من المستخدمين في الوقت نفسه، وتقول إنه يجب ألا تحتوي على كود العرض أو كود الوصول إلى البيانات <a class="cite" dir="ltr" href="#ref-1"><bdi dir="ltr">[1]</bdi></a>. ويقسم درس <bdi dir="ltr">Oracle</bdi> هذه الطبقة الوسطى إلى طبقة ويب وطبقة أعمال: طبقة الويب تولّد المحتوى ديناميكيًا، وتتحكم في تتابع الصفحات، وتحفظ حالة جلسة المستخدم، أما طبقة الأعمال فتحتوي المنطق الخاص بطبيعة العمل نفسه، مثل متجر إلكتروني أو بنك <a class="cite" dir="ltr" href="#ref-3"><bdi dir="ltr">[3]</bdi></a>.</p>
+<p>ومن محتوياتها المعتادة: من يحق له فعل ماذا، وكيف تُحسب الفاتورة، وماذا يحدث عندما يعدّل المعلم درجة، والكود الذي يحوّل صفًا من قاعدة البيانات إلى إجابة بصيغة <bdi dir="ltr">JSON.</bdi></p>
+<p>وما يجب ألا يوجد فيها: رسم الصفحة، والبيانات المخزنة. فالقاعدة المتعلقة بالتنسيق تنتمي إلى طبقة العرض، والبيانات نفسها تنتمي إلى طبقة البيانات.</p>
+<h3>طبقة البيانات</h3>
+<p>طبقة البيانات (<bdi dir="ltr">Data Tier</bdi>) هي التخزين المادي: قاعدة البيانات ونظام إدارة قواعد البيانات (<bdi dir="ltr">DBMS</bdi>) الذي يديرها <a class="cite" dir="ltr" href="#ref-1"><bdi dir="ltr">[1]</bdi></a>. ونظام إدارة قواعد البيانات هو الذي يقوم بالعمل الفعلي في البحث عن البيانات، بما في ذلك المرور على فهارس قاعدة البيانات لمعرفة مكان تخزين المعلومة <a class="cite" dir="ltr" href="#ref-4"><bdi dir="ltr">[4]</bdi></a>. ومن الخيارات الشائعة قواعد بيانات <bdi dir="ltr">SQL</bdi> مثل <bdi dir="ltr">MySQL</bdi> أو <bdi dir="ltr">Microsoft SQL Server</bdi> <a class="cite" dir="ltr" href="#ref-4"><bdi dir="ltr">[4]</bdi></a>.</p>
+<p>ومهمتها أن تحفظ البيانات بأمان، وأن تجيب عن الأسئلة بسرعة، وأن تفرض القواعد التي لا يجوز خرقها أبدًا، مثل أن يكون رقم الطالب فريدًا.</p>
+<figure class="fig"><img src="assets/fig-datacenter.jpg" alt="صفوف من خوادم مركّبة في رفوف داخل مركز بيانات، بأضواء خضراء على واجهات الأجهزة." width="1280"><figcaption><b>الشكل <bdi dir="ltr">2:</bdi> خوادم داخل مركز بيانات: الأجهزة التي تحتفظ بقواعد بيانات طبقة البيانات.</b><span>المصدر: ويكيميديا كومنز، «<bdi dir="ltr">BalticServers data center</bdi>» لـ <bdi dir="ltr">BalticServers.com</bdi>، رخصة <bdi dir="ltr">CC BY-SA 3.0.</bdi></span></figcaption></figure>
+<p>وما يجب ألا يوجد فيها: العرض ومنطق العمل <a class="cite" dir="ltr" href="#ref-1"><bdi dir="ltr">[1]</bdi></a>. فلا ينبغي أن تعرف طبقة البيانات شكل الصفحة، ولا ينبغي أن تكون المكان الوحيد الذي توجد فيه قاعدة من قواعد العمل، لأن قاعدة مخفية داخل قاعدة البيانات يصعب العثور عليها ويصعب اختبارها.</p>
+<figure class="fig"><img src="assets/fig-tiers-protocols.png" alt="ثلاث بطاقات متتابعة من أعلى إلى أسفل: طبقة العرض، ثم طبقة التطبيقات، ثم طبقة البيانات، وبين كل بطاقتين سهم مكتوب عليه البروتوكول، وفي الأسفل إطار متقطع يقول إن المتصفح لا يصل إلى قاعدة البيانات مباشرة." width="1280"><figcaption><b>الشكل <bdi dir="ltr">3:</bdi> الطبقات الثلاث، والبروتوكول بين كل طبقتين، والاتصال الوحيد الذي يجب ألا يوجد أبدًا.</b><span>المصدر: رسم توضيحي أُعدّ لهذا البحث.</span></figcaption></figure>
+<p>وإذا كانت هذه هي حدود الطبقات، فإن السؤال الذي يفرض نفسه هو: ما الذي يجعل هذه الحدود حقيقية لا مجرد أسماء؟ وهذا ما يعالجه البحث الفردي الثالث.</p>
+</div></article>
+<article class="chapter" id="r3" data-accent="blue">
+<div class="who"><span class="who-n">٣</span><div><p class="who-k">الطالبة الثالثة</p><p class="who-name">مريم اسامة يحيى</p><p class="who-q">كيف يعبر طلب واحد من المتصفح إلى قاعدة البيانات، وما القواعد التي تحفظ الحدود بين الطبقات؟</p></div></div>
+<h2 class="chapter-t">البحث الثالث: قواعد التقسيم، وبروتوكول <bdi dir="ltr">HTTP</bdi> وأسلوب <bdi dir="ltr">REST</bdi>، وطلب واحد من المتصفح إلى قاعدة البيانات</h2>
+<div class="chapter-body">
+<p>التقسيم إلى طبقات لا يصير مفيدًا بمجرد تسمية المجلدات، بل بثلاث قواعد تذكرها المصادر صراحة. ويعرض هذا البحث هذه القواعد، ثم يعرض البروتوكول الذي تحمل به الطبقات طلباتها، وهو <bdi dir="ltr">HTTP</bdi>، والأسلوب الذي تُصمَّم به واجهات البرمجة فوقه، وهو <bdi dir="ltr">REST</bdi>، ويتابع بعد ذلك طلبًا واحدًا خطوة خطوة، ليرى القواعد الثلاث تعمل في طلب حقيقي لا في تعريف مجرد.</p>
+<p>التطبيق ثلاثي الطبقات ليس ثلاثة مجلدات بأسماء جميلة. فالمحاضرات تذكر ثلاث قواعد، وبدونها لا يكون التقسيم إلا زينة.</p>
+<p><bdi dir="ltr">1.</bdi> كل طبقة مستقلة. يجب أن تكون طبقات العرض والمنطق والبيانات مستقلة، وألا تكشف أي اعتماد مرتبط بطريقة التنفيذ <a class="cite" dir="ltr" href="#ref-1"><bdi dir="ltr">[1]</bdi></a>. فالطبقة يجب أن تكون قابلة للاستخدام من خلال واجهتها دون أن يعرف أحد الإطار الذي كُتبت به.</p>
+<p><bdi dir="ltr">2.</bdi> الطبقات غير المتجاورة لا تتحدث مع بعضها. وتقول المحاضرات نفسها إن الطبقات غير المتصلة يجب ألا تتواصل <a class="cite" dir="ltr" href="#ref-1"><bdi dir="ltr">[1]</bdi></a>. وهذا عمليًا أول ما يخالفه الطلاب: يجب ألا يرسل المتصفح جملة <bdi dir="ltr">SQL</bdi> إلى قاعدة البيانات أبدًا. فطبقة العرض تصل إلى البيانات فقط عبر طبقة المنطق، وهو ما تسميه المحاضرات طوبولوجيا خطية، وتقارنه بطوبولوجيا المثلث في نمط <bdi dir="ltr">MVC</bdi> <a class="cite" dir="ltr" href="#ref-1"><bdi dir="ltr">[1]</bdi></a>.</p>
+<p><bdi dir="ltr">3.</bdi> يمكن تغيير طبقة دون غيرها. فتغيير المنصة يؤثر فقط على الطبقة التي تعمل على تلك المنصة <a class="cite" dir="ltr" href="#ref-1"><bdi dir="ltr">[1]</bdi></a>. يمكنك استبدال قاعدة البيانات، أو إعادة كتابة الصفحة بإطار عمل جديد، أو نقل طبقة التطبيقات إلى خادم آخر، وتبقى بقية الطبقات تعمل ما دامت الاستدعاءات بينها كما هي.</p>
+<h3>طلب <bdi dir="ltr">HTTP</bdi> واستجابته</h3>
+<p>بروتوكول نقل النص التشعبي (<bdi dir="ltr">HTTP</bdi>) هو البروتوكول الذي يحمل معظم ما يجري على الويب. وهو بروتوكول عميل وخادم: العميل، وهو المتصفح عادة، يبدأ المحادثة، والخادم يجيب <a class="cite" dir="ltr" href="#ref-5"><bdi dir="ltr">[5]</bdi></a>. ويتبادل الطرفان رسائل منفصلة، وللرسائل أسماء: الرسائل القادمة من العميل تُسمى طلبات (<bdi dir="ltr">Requests</bdi>)، والأجوبة تُسمى استجابات (<bdi dir="ltr">Responses</bdi>) <a class="cite" dir="ltr" href="#ref-5"><bdi dir="ltr">[5]</bdi></a>.</p>
+<p>يتكوّن الطلب من طريقة (<bdi dir="ltr">Method</bdi>) تحدّد ما يريده العميل، ومسار (<bdi dir="ltr">Path</bdi>) يحدّد المورد، وإصدار البروتوكول، وترويسات اختيارية، وأحيانًا جسم. وتتكوّن الاستجابة من الإصدار، ورمز الحالة، ورسالة قصيرة، وترويسات، وجسم اختياري <a class="cite" dir="ltr" href="#ref-5"><bdi dir="ltr">[5]</bdi></a>. وللطرق معانٍ متفق عليها: <bdi dir="ltr">GET</bdi> يجلب موردًا، و<bdi dir="ltr">POST</bdi> ينشئ شيئًا، و<bdi dir="ltr">PUT</bdi> يستبدل موردًا، و<bdi dir="ltr">PATCH</bdi> يعدّل جزءًا منه، و<bdi dir="ltr">DELETE</bdi> يحذفه <a class="cite" dir="ltr" href="#ref-6"><bdi dir="ltr">[6]</bdi></a><a class="cite" dir="ltr" href="#ref-8"><bdi dir="ltr">[8]</bdi></a>. ورمز الحالة عدد من ثلاثة أرقام: <bdi dir="ltr">2xx</bdi> نجاح، و<bdi dir="ltr">4xx</bdi> طلب خاطئ، و<bdi dir="ltr">5xx</bdi> فشل في الخادم <a class="cite" dir="ltr" href="#ref-5"><bdi dir="ltr">[5]</bdi></a><a class="cite" dir="ltr" href="#ref-8"><bdi dir="ltr">[8]</bdi></a>.</p>
+<figure class="fig"><img src="assets/fig-http.png" alt="رسم لطلب HTTP: المتصفح يسأل خادم DNS عن العنوان ثم يرسل GET إلى الخادم ويعود بالاستجابة." width="1280"><figcaption><b>الشكل <bdi dir="ltr">5:</bdi> طلب <bdi dir="ltr">HTTP</bdi> واحد واستجابته: يسأل المتصفح خادم <bdi dir="ltr">DNS</bdi> عن العنوان، ثم يرسل <bdi dir="ltr">GET</bdi> إلى الخادم.</b><span>المصدر: ويكيميديا كومنز، «<bdi dir="ltr">Client-server model example</bdi> (<bdi dir="ltr">Web browsing</bdi>)» لـ <bdi dir="ltr">Amakuha</bdi>، رخصة <bdi dir="ltr">CC BY-SA 4.0.</bdi></span></figcaption></figure>
+<p>وبروتوكول <bdi dir="ltr">HTTP</bdi> عديم الحالة (<bdi dir="ltr">Stateless</bdi>): لا توجد صلة بين طلبين يُنفَّذان الواحد بعد الآخر <a class="cite" dir="ltr" href="#ref-5"><bdi dir="ltr">[5]</bdi></a>. وهذا قوة، لأن أي خادم يستطيع الإجابة عن أي طلب، وضعف في الوقت نفسه، لأن سلة التسوق تحتاج إلى ذاكرة. والكوكيز تحل هذه المشكلة، ويعود إليها الحديث في هذا البحث عند الجلسات والكوكيز.</p>
+<p>ويعمل <bdi dir="ltr">HTTP</bdi> فوق بروتوكول <bdi dir="ltr">TCP</bdi>، أو فوق <bdi dir="ltr">TCP</bdi> مع تشفير <bdi dir="ltr">TLS</bdi>، وكل زوج من طلب واستجابة يحتاج إلى اتصال تحته <a class="cite" dir="ltr" href="#ref-5"><bdi dir="ltr">[5]</bdi></a>. ويُبقي <bdi dir="ltr">HTTP/1.1</bdi> الاتصال مفتوحًا لعدة طلبات، ويذهب <bdi dir="ltr">HTTP/2</bdi> أبعد فيحمل طلبات كثيرة في الوقت نفسه عبر اتصال واحد، فلا يعطّل طلبٌ بطيء الطلبات التي خلفه <a class="cite" dir="ltr" href="#ref-5"><bdi dir="ltr">[5]</bdi></a><a class="cite" dir="ltr" href="#ref-8"><bdi dir="ltr">[8]</bdi></a>.</p>
+<h3><bdi dir="ltr">REST</bdi></h3>
+<p><bdi dir="ltr">REST</bdi> ليس بروتوكولًا، بل أسلوب لتصميم واجهة برمجة التطبيقات (<bdi dir="ltr">API</bdi>)، وصفه روي فيلدنغ في رسالة الدكتوراه عام <bdi dir="ltr">2000</bdi> <a class="cite" dir="ltr" href="#ref-8"><bdi dir="ltr">[8]</bdi></a>. والواجهة المبنية بهذا الأسلوب تتعامل مع كل شيء كمورد له عنوان: <bdi dir="ltr">/students/2023123</bdi> أو <bdi dir="ltr">/students/2023123/grades.</bdi> فالعنوان يقول ما هو الشيء، وطريقة <bdi dir="ltr">HTTP</bdi> تقول ما نفعل به <a class="cite" dir="ltr" href="#ref-8"><bdi dir="ltr">[8]</bdi></a>. وقراءة درجات طالب هي <bdi dir="ltr">GET /students/2023123/grades</bdi>، وإضافة درجة هي <bdi dir="ltr">POST</bdi> إلى العنوان نفسه.</p>
+<p>ويضيف <bdi dir="ltr">REST</bdi> قيودًا تجعله يعمل على نطاق واسع: العميل والخادم منفصلان، وكل طلب يحمل ما يحتاجه الخادم لفهمه، ولا يحتاج العميل إلى معرفة ما إذا كان يتحدث مع الخادم الحقيقي أم مع وسيط <a class="cite" dir="ltr" href="#ref-8"><bdi dir="ltr">[8]</bdi></a>. وقاعدة انعدام الحالة هي التي تسمح للموقع بإضافة خوادم عند الازدحام، لأن أي خادم يستطيع الإجابة عن أي طلب <a class="cite" dir="ltr" href="#ref-8"><bdi dir="ltr">[8]</bdi></a>.</p>
+<p>أما ضعفه فهو شكل الإجابات. فنقطة النهاية الثابتة تعيد مجموعة ثابتة من الحقول، فقد تتلقى شاشة الهاتف التي تحتاج حقلين ثلاثين حقلًا، وهذا ما يُسمى جلبًا زائدًا (<bdi dir="ltr">Overfetching</bdi>)، وقد تحتاج شاشة إلى أربعة موارد فتحتاج إلى أربعة طلبات منفصلة، وهذا ما يُسمى جلبًا ناقصًا (<bdi dir="ltr">Underfetching</bdi>) <a class="cite" dir="ltr" href="#ref-8"><bdi dir="ltr">[8]</bdi></a>.</p>
+<h3>القواعد في طلب واحد</h3>
+<figure class="fig"><img src="assets/fig-request-walkthrough.png" alt="مخطط تفصيلي لتسجيل الدخول وطلب الدرجات: المتصفح يرسل POST ثم GET، وطبقة التطبيقات تتحقق من الجلسة وتستعلم، وقاعدة البيانات تعيد الصفوف، ويعود JSON إلى الصفحة." width="1280"><figcaption><b>الشكل <bdi dir="ltr">4:</bdi> تسجيل دخول واحد وصفحة درجات واحدة، من المتصفح إلى قاعدة البيانات وعودة.</b></figcaption></figure>
+<p>يتابع الشكل <bdi dir="ltr">4</bdi> طالبًا يفتح بوابة المدرسة ويطلب درجاته. والمثال من تأليفنا، لكن كل خطوة فيه تستخدم الآليات السابقة بالترتيب الذي يستخدمها به تطبيق حقيقي.</p>
+<p><bdi dir="ltr">1.</bdi> يكتب الطالب رقمه وكلمة المرور ويضغط "تسجيل الدخول". يرسل المتصفح <bdi dir="ltr">POST /api/login</bdi>، وفيه القيمتان داخل جسم الطلب، لأن الطلب ينشئ شيئًا جديدًا هو الجلسة <a class="cite" dir="ltr" href="#ref-5"><bdi dir="ltr">[5]</bdi></a><a class="cite" dir="ltr" href="#ref-6"><bdi dir="ltr">[6]</bdi></a>.</p>
+<p><bdi dir="ltr">2.</bdi> يمرّر خادم الويب الطلب إلى طبقة التطبيقات، وهي لا تثق بالمتصفح، بل تتعامل مع القيمتين كبيانات تحتاج إلى فحص <a class="cite" dir="ltr" href="#ref-5"><bdi dir="ltr">[5]</bdi></a>.</p>
+<p><bdi dir="ltr">3.</bdi> تطلب طبقة التطبيقات من طبقة البيانات بصمة كلمة المرور المخزنة، وهي لا ترى كلمة المرور التي كتبها الطالب أبدًا. والبيان كله سطر واحد:</p>
+<pre class="code" dir="ltr"><code>SELECT password_hash FROM students WHERE student_id = '2023123';</code></pre>
+<p><bdi dir="ltr">4.</bdi> تجد طبقة البيانات الصف المطلوب باستخدام الفهرس على <bdi dir="ltr">student_id</bdi> وتعيده <a class="cite" dir="ltr" href="#ref-4"><bdi dir="ltr">[4]</bdi></a>.</p>
+<p><bdi dir="ltr">5.</bdi> تقارن طبقة التطبيقات البصمة بكلمة المرور، وتنشئ سجل جلسة، وتجيب بـ <bdi dir="ltr">200 OK</bdi> مع <bdi dir="ltr">Set-Cookie: session=8f3c.</bdi> والجسم بيانات <bdi dir="ltr">JSON</bdi> صغيرة: {"<bdi dir="ltr">ok</bdi>": <bdi dir="ltr">true}.</bdi></p>
+<p><bdi dir="ltr">6.</bdi> يحفظ المتصفح الكوكي ويطلب الدرجات: <bdi dir="ltr">GET /api/grades</bdi> مع <bdi dir="ltr">Cookie: session=8f3c.</bdi> وطلب <bdi dir="ltr">GET</bdi> مناسب هنا لأن لا شيء يتغيّر <a class="cite" dir="ltr" href="#ref-6"><bdi dir="ltr">[6]</bdi></a>.</p>
+<p><bdi dir="ltr">7.</bdi> تبحث طبقة التطبيقات عن الجلسة، وتقرر أن هذا الطالب يحق له رؤية درجاته، ثم تستعلم جدول النتائج عن رقم الطالب هذا.</p>
+<p><bdi dir="ltr">8.</bdi> تعيد طبقة البيانات الصفوف، وتحوّلها طبقة التطبيقات إلى <bdi dir="ltr">JSON</bdi> بالشكل التالي، وتجيب بـ <bdi dir="ltr">200 OK</bdi> مع <bdi dir="ltr">Content-Type: application/json</bdi> <a class="cite" dir="ltr" href="#ref-5"><bdi dir="ltr">[5]</bdi></a>. وترسم <bdi dir="ltr">JavaScript</bdi> في الصفحة الدرجات، ولو كان الكوكي غائبًا لكانت الإجابة <bdi dir="ltr">401.</bdi></p>
+<pre class="code" dir="ltr"><code>{"courses": [{"name": "Physics", "grade": "A"}]}</code></pre>
+<p>وكل قاعدة من قواعد البحث الثالث تظهر في هذه القائمة. فالمتصفح لم يرسل <bdi dir="ltr">SQL</bdi>، وقاعدة البيانات لم ترَ كوكي، وطبقة العرض لم ترسم إلا ما أُعطي لها، وكانت طبقة التطبيقات الجزء الوحيد الذي يعرف معنى الجلسة ومعنى الدرجة في الوقت نفسه.</p>
+<p>وتبقى هذه القواعد بلا معنى إذا لم تكن هناك لغة تتحدث بها الطبقات؛ فما بقي من مفردات تلك اللغة، من <bdi dir="ltr">REST</bdi> إلى <bdi dir="ltr">WebSocket</bdi>، هو موضوع البحث الفردي الرابع.</p>
+</div></article>
+<article class="chapter" id="r4" data-accent="rose">
+<div class="who"><span class="who-n">٤</span><div><p class="who-k">الطالبة الرابعة</p><p class="who-name">حلا أيمن عبدالله سعد</p><p class="who-q">بأي آلية تتحدث الطبقات بعضها مع بعض، وكيف نختار بينها؟</p></div></div>
+<h2 class="chapter-t">البحث الرابع: الجلسات، والاتصال في الاتجاهين، ومقارنة بين الآليات</h2>
+<div class="chapter-body">
+<p>بعد أن عرفنا ما هي الطبقات، وما القواعد التي تفصل بينها، وكيف يحمل <bdi dir="ltr">HTTP</bdi> طلبًا واحدًا من المتصفح إلى قاعدة البيانات، وكيف تُصمَّم واجهة <bdi dir="ltr">REST</bdi>، يأتي السؤال: كيف تُبنى بقية المحادثات بين الطبقات؟ ويعرض هذا البحث الجلسات والكوكيز التي تمنح بروتوكولًا بلا ذاكرة ذاكرةً مؤقتة، ثم <bdi dir="ltr">WebSocket</bdi> للاتصال المفتوح في الاتجاهين، و<bdi dir="ltr">RPC</bdi> و<bdi dir="ltr">gRPC</bdi> لاستدعاء الدوال عن بعد، و<bdi dir="ltr">GraphQL</bdi> لطلب الحقول المحددة، ويقارن بينها في جدول واحد.</p>
+<p>تتحدث الطبقات عبر شبكة، وكل محادثة تحتاج إلى صيغة متفق عليها، وعنوان متفق عليه، ومعنى متفق عليه. ويعرض هذا القسم الآليات التي يستخدمها تطبيق ويب فعليًا.</p>
+<h3>الجلسات والكوكيز</h3>
+<p>الكوكي (<bdi dir="ltr">Cookie</bdi>) قطعة نص صغيرة يطلب الخادم من المتصفح حفظها وإرسالها مع الطلبات اللاحقة إلى الموقع نفسه. ويضع موقع <bdi dir="ltr">MDN</bdi> النقطة بدقة: <bdi dir="ltr">HTTP</bdi> عديم الحالة لكنه ليس بلا جلسات، والكوكيز تسمح باستخدام جلسات لها حالة <a class="cite" dir="ltr" href="#ref-5"><bdi dir="ltr">[5]</bdi></a>. ويحمل الكوكي بيانات الجلسة التي يحتاجها الخادم، ومنها المفتاح الذي يستخدمه لتحديد ما إذا كان المستخدم مسجلًا للدخول وما يحق له رؤيته <a class="cite" dir="ltr" href="#ref-6"><bdi dir="ltr">[6]</bdi></a>.</p>
+<p>والنمط المعتاد: يرسل المتصفح رقم الطالب وكلمة المرور مرة واحدة، فتفحصهما طبقة التطبيقات، وتنشئ سجل جلسة، وتجيب بترويسة مثل <bdi dir="ltr">Set-Cookie: session=8f3c.</bdi> ومنذ تلك اللحظة يضيف المتصفح الكوكي إلى كل طلب، فتبحث طبقة التطبيقات عن الجلسة بدل أن تطلب كلمة المرور مرة أخرى. والكوكي مفتاح وليس البيانات نفسها، ولهذا يجب أن تنتهي صلاحية الجلسة.</p>
+<p>وهذه الآليات كلها تبدأ المحادثة من العميل؛ أما ما يحدث عندما يريد الطرفان الكلام في الوقت نفسه، أو عندما تستدعي خدمةٌ خدمةً أخرى، فهو ما يكمل به هذا البحث مفردات المحادثة بين الطبقات.</p>
+<p>وتكمل هذه المفردات ما بدأه البروتوكول: <bdi dir="ltr">WebSocket</bdi> حين يريد الطرفان الكلام في الوقت نفسه، و<bdi dir="ltr">RPC</bdi> و<bdi dir="ltr">gRPC</bdi> حين تستدعي خدمةٌ خدمةً أخرى، و<bdi dir="ltr">GraphQL</bdi> حين يريد العميل أن يسمّي الحقول التي يريدها. ثم تُوضع هذه المفردات كلها في جدول واحد يقارن بينها.</p>
+<h3><bdi dir="ltr">WebSocket</bdi></h3>
+<p><bdi dir="ltr">HTTP</bdi> بروتوكول طلب واستجابة: العميل يتحدث أولًا والخادم يجيب. وهذا غير مناسب لنافذة محادثة أو لنتيجة مباراة مباشرة. وتفتح واجهة <bdi dir="ltr">WebSocket</bdi> جلسة تفاعلية في الاتجاهين، فيمكن إرسال الرسائل واستقبالها دون سؤال الخادم مرارًا <a class="cite" dir="ltr" href="#ref-7"><bdi dir="ltr">[7]</bdi></a>. ويبدأ الاتصال كطلب <bdi dir="ltr">HTTP</bdi> يطلب الترقية بترويسة <bdi dir="ltr">Upgrade: websocket</bdi>، ويوافق الخادم برمز <bdi dir="ltr">101 Switching Protocols</bdi> <a class="cite" dir="ltr" href="#ref-7"><bdi dir="ltr">[7]</bdi></a><a class="cite" dir="ltr" href="#ref-8"><bdi dir="ltr">[8]</bdi></a>.</p>
+<p>والثمن: كل اتصال مفتوح ينتمي إلى خادم واحد، فالاتصالات الكثيرة تحتاج قناة مشتركة بين الخوادم؛ ولا توجد طريقة جاهزة لمطابقة الرد بالطلب الذي سبّبه؛ وصيغة الرسائل يحددها التطبيق نفسه <a class="cite" dir="ltr" href="#ref-8"><bdi dir="ltr">[8]</bdi></a>. وعندما يحتاج الخادم وحده إلى الدفع بالبيانات، فإن أحداث الخادم المرسلة (<bdi dir="ltr">Server-Sent Events</bdi>) عبر تدفق <bdi dir="ltr">HTTP</bdi> عادي خيار أبسط <a class="cite" dir="ltr" href="#ref-8"><bdi dir="ltr">[8]</bdi></a>.</p>
+<figure class="fig"><img src="assets/fig-websocket.png" alt="رسم اتصال WebSocket: مصافحة HTTP أولًا ثم رسائل في الاتجاهين عبر اتصال واحد مفتوح." width="1280"><figcaption><b>الشكل <bdi dir="ltr">6:</bdi> اتصال <bdi dir="ltr">WebSocket:</bdi> مصافحة <bdi dir="ltr">HTTP</bdi> أولًا، ثم رسائل في الاتجاهين عبر اتصال واحد مفتوح.</b><span>المصدر: ويكيميديا كومنز، «<bdi dir="ltr">Websocket connection</bdi>» لـ <bdi dir="ltr">Brivadeneira</bdi>، رخصة <bdi dir="ltr">CC BY-SA 4.0.</bdi></span></figcaption></figure>
+<h3><bdi dir="ltr">RPC</bdi> و<bdi dir="ltr">gRPC</bdi></h3>
+<p>استدعاء الإجراء البعيد (<bdi dir="ltr">RPC</bdi>) يجعل دالة موجودة على جهاز آخر تبدو كدالة محلية: تستدعيها بوسائط فتعيد قيمة، ويبقى عمل الشبكة مخفيًا <a class="cite" dir="ltr" href="#ref-8"><bdi dir="ltr">[8]</bdi></a>. و<bdi dir="ltr">gRPC</bdi> إطار عمل حديث لـ <bdi dir="ltr">RPC</bdi> مبني من ثلاثة أجزاء: مخطط (<bdi dir="ltr">Schema</bdi>) مكتوب بصيغة <bdi dir="ltr">Protocol Buffers</bdi>، وبروتوكول <bdi dir="ltr">HTTP/2</bdi>، وكود عميل وخادم مولَّد تلقائيًا <a class="cite" dir="ltr" href="#ref-8"><bdi dir="ltr">[8]</bdi></a>. ويعلن ملف .<bdi dir="ltr">proto</bdi> الرسائل والاستدعاءات، ويحوّله مترجم إلى أصناف في اللغة التي يستخدمها كل طرف، فيتفق الطرفان على العقد قبل تشغيل أي كود <a class="cite" dir="ltr" href="#ref-8"><bdi dir="ltr">[8]</bdi></a>.</p>
+<p>ويدعم <bdi dir="ltr">gRPC</bdi> أربعة أنماط، منها الطلب الواحد بتدفق من الاستجابات، وتدفق في الاتجاهين <a class="cite" dir="ltr" href="#ref-8"><bdi dir="ltr">[8]</bdi></a>. وهذا يجعله قويًا بين الخدمات، لكنه غير مناسب لواجهة عامة تُستدعى من متصفح، لأنه يحتاج <bdi dir="ltr">HTTP/2</bdi>، ولهذا يلزم وسيط يُسمى <bdi dir="ltr">gRPC-Web</bdi> <a class="cite" dir="ltr" href="#ref-8"><bdi dir="ltr">[8]</bdi></a>.</p>
+<figure class="fig"><img src="assets/fig-grpc.png" alt="رسم gRPC: العميل يستدعي دالة على الخادم كأنها محلية، وتعود الإجابة في رسالة." width="1280"><figcaption><b>الشكل <bdi dir="ltr">7: gRPC:</bdi> يستدعي العميل دالة على الخادم كأنها محلية، وتعود الإجابة في رسالة.</b><span>المصدر: ويكيميديا كومنز، «<bdi dir="ltr">Grpc-client-server-communication</bdi>» لـ <bdi dir="ltr">Google</bdi>، رخصة <bdi dir="ltr">CC BY 4.0.</bdi></span></figcaption></figure>
+<h3><bdi dir="ltr">GraphQL</bdi>، أو حين يقلب العميل السؤال</h3>
+<p><bdi dir="ltr">GraphQL</bdi> يقلب السؤال: يرسل العميل استعلامًا واحدًا إلى نقطة نهاية واحدة ويسمّي الحقول التي يريدها بالضبط <a class="cite" dir="ltr" href="#ref-8"><bdi dir="ltr">[8]</bdi></a>. وقد بنته فيسبوك منذ <bdi dir="ltr">2012</bdi> ليعالج الجلب الزائد وتكرار الرحلات، ثم أطلقته عام <bdi dir="ltr">2015</bdi> <a class="cite" dir="ltr" href="#ref-8"><bdi dir="ltr">[8]</bdi></a>. والتكلفة تقع على الخادم: فاستعلام واحد قد يطلب كميات هائلة من البيانات المتشعبة، ويصبح التخزين المؤقت العادي أصعب لأن كل استعلام يذهب إلى العنوان نفسه <a class="cite" dir="ltr" href="#ref-8"><bdi dir="ltr">[8]</bdi></a>.</p>
+<h3>مقارنة بين الآليات</h3>
+<p>يقارن الجدول <bdi dir="ltr">1</bdi> بين الآليات من النقاط التي تحسم الاختيار: أي طرف يتحدث أولًا، وما ينتقل على الشبكة، وأين تصلح كل آلية، وما تكلفته.</p>
+<div class="tw"><table><thead><tr><th>الآلية</th><th>من يتحدث أولًا</th><th>ما ينتقل</th><th>الأفضل لـ</th><th>التكلفة</th></tr></thead><tbody><tr><td data-label="الآلية">طلب <bdi dir="ltr">HTTP</bdi> واستجابته</td><td data-label="من يتحدث أولًا">المتصفح؛ والخادم يجيب فقط <bdi dir="ltr" class="brk">[5]</bdi></td><td data-label="ما ينتقل">طريقة وترويسات ورمز حالة وجسم اختياري <bdi dir="ltr" class="brk">[5]</bdi></td><td data-label="الأفضل لـ">كل صفحة وكل استدعاء <bdi dir="ltr">API</bdi> <bdi dir="ltr" class="brk">[5]</bdi></td><td data-label="التكلفة">الخادم لا يستطيع التحدث أولًا؛ والطلبان لا يتشاركان ذاكرة <bdi dir="ltr" class="brk">[5]</bdi></td></tr><tr><td data-label="الآلية"><bdi dir="ltr">REST</bdi></td><td data-label="من يتحدث أولًا">العميل، بطريقة <bdi dir="ltr">HTTP</bdi> على عنوان مورد <bdi dir="ltr" class="brk">[8]</bdi></td><td data-label="ما ينتقل"><bdi dir="ltr">JSON</bdi> في الغالب <bdi dir="ltr" class="brk">[8]</bdi></td><td data-label="الأفضل لـ">واجهات <bdi dir="ltr">API</bdi> العامة والقراءة والكتابة البسيطة <bdi dir="ltr" class="brk">[8]</bdi></td><td data-label="التكلفة">إجابات ثابتة: حقول أكثر من اللازم أو طلبات أكثر من اللازم <bdi dir="ltr" class="brk">[8]</bdi></td></tr><tr><td data-label="الآلية">الجلسات والكوكيز</td><td data-label="من يتحدث أولًا">المتصفح، بإعادة مفتاح في كل طلب <bdi dir="ltr" class="brk">[5]</bdi><bdi dir="ltr" class="brk">[6]</bdi></td><td data-label="ما ينتقل">كوكي صغير يحمل مفتاح الجلسة <bdi dir="ltr" class="brk">[6]</bdi></td><td data-label="الأفضل لـ">إبقاء المستخدم مسجلًا للدخول بين الطلبات <bdi dir="ltr" class="brk">[5]</bdi></td><td data-label="التكلفة">المفتاح المسروق يعني دخولًا مسروقًا</td></tr><tr><td data-label="الآلية"><bdi dir="ltr">WebSocket</bdi></td><td data-label="من يتحدث أولًا">أي طرف، في أي وقت، بعد مصافحة <bdi dir="ltr" class="brk">[7]</bdi></td><td data-label="ما ينتقل">رسائل بصيغة يحددها التطبيق <bdi dir="ltr" class="brk">[8]</bdi></td><td data-label="الأفضل لـ">المحادثة والنتائج المباشرة والتحرير المشترك <bdi dir="ltr" class="brk">[8]</bdi></td><td data-label="التكلفة">كل اتصال يعيش على خادم واحد؛ ولا مطابقة بين الطلب والرد <bdi dir="ltr" class="brk">[8]</bdi></td></tr><tr><td data-label="الآلية"><bdi dir="ltr">RPC</bdi> و<bdi dir="ltr">gRPC</bdi></td><td data-label="من يتحدث أولًا">العميل، باستدعاء دالة <bdi dir="ltr" class="brk">[8]</bdi></td><td data-label="ما ينتقل">رسائل ثنائية متراصة من مخطط .<bdi dir="ltr">proto</bdi> <bdi dir="ltr" class="brk">[8]</bdi></td><td data-label="الأفضل لـ">استدعاءات بين الخدمات بحجم كبير <bdi dir="ltr" class="brk">[8]</bdi></td><td data-label="التكلفة">يحتاج <bdi dir="ltr">HTTP/2</bdi>؛ والمتصفحات تحتاج وسيطًا <bdi dir="ltr" class="brk">[8]</bdi></td></tr><tr><td data-label="الآلية"><bdi dir="ltr">GraphQL</bdi></td><td data-label="من يتحدث أولًا">العميل، بتسمية الحقول التي يريدها <bdi dir="ltr" class="brk">[8]</bdi></td><td data-label="ما ينتقل"><bdi dir="ltr">JSON</bdi> في استعلام واحد إلى نقطة نهاية واحدة <bdi dir="ltr" class="brk">[8]</bdi></td><td data-label="الأفضل لـ">الشاشات التي تحتاج أجزاء مختلفة من البيانات نفسها <bdi dir="ltr" class="brk">[8]</bdi></td><td data-label="التكلفة">تخزين مؤقت صعب؛ والاستعلام الثقيل قد يُرهق الخادم <bdi dir="ltr" class="brk">[8]</bdi></td></tr></tbody></table></div><p class="cap">الجدول <bdi dir="ltr">1:</bdi> آليات الاتصال جنبًا إلى جنب.</p>
+<p>بهذا تكتمل صورة المحادثات بين الطبقات، ويبقى أن نجمع النتائج ونسأل ما الذي يعنيه ذلك كله لمن يبني تطبيقًا اليوم.</p>
+</div></article>
+    </div>
+  </section>
+
+  <section class="sec" id="end">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-tag">الخاتمة</p>
+        <h2>خمس نتائج وخمس توصيات</h2>
+      </div>
+      <div class="two">
+        <div class="list-card"><h3><span>النتائج</span></h3><ol><li>أولًا، التقسيم فصل مادي لا منطقي فقط: الطبقة مكان تشغيل مستقل، ولهذا يمكن أن تُمنح الطبقة المزدحمة أجهزة أكثر دون المساس بغيرها <bdi dir="ltr" class="brk">[2]</bdi>.</li><li>ثانيًا، حدود الطبقات هي التي تصنع الفائدة: كل طبقة مستقلة، ولا تتحدث إلا مع جارتها، ويمكن تغييرها وحدها <bdi dir="ltr" class="brk">[1]</bdi>. وتطبيق يرسل <bdi dir="ltr">SQL</bdi> من الصفحة يبقى بناءً سيئًا مهما سُمّيت مجلداته.</li><li>ثالثًا، الطلب الواحد يمرّ عبر الطبقات بالترتيب ولا يقفز بينها، وهذا الترتيب هو الذي يجعل الفحص في مكان واحد والتخزين في مكان واحد، كما تبيّن في البحث الثالث.</li><li>رابعًا، لكل آلية اتصال كلفتها: <bdi dir="ltr">HTTP</bdi> و<bdi dir="ltr">REST</bdi> لا يبدآن من الخادم، و<bdi dir="ltr">WebSocket</bdi> يربط كل اتصال بخادم واحد، و<bdi dir="ltr">gRPC</bdi> يحتاج وسيطًا في المتصفح، و<bdi dir="ltr">GraphQL</bdi> يقلّل الطلبات وينقل التكلفة إلى الخادم <bdi dir="ltr" class="brk">[8]</bdi>.</li><li>خامسًا، الفائدة لها ثمن: أجهزة أكثر للتشغيل والمراقبة، وخطوات شبكة أكثر لكل طلب، وواجهة يجب أن تبقى مستقرة بين كل طبقتين <bdi dir="ltr" class="brk">[2]</bdi>.</li></ol></div>
+        <div class="list-card rec"><h3><span>التوصيات</span></h3><ol><li>أولًا، أن يبدأ الفريق بواجهة واضحة بين الطبقات قبل أن يكتب كودًا داخلها، لأن الواجهة هي العقد الذي يسمح لكل طبقة أن تتغير وحدها.</li><li>ثانيًا، أن يُجرى كل فحص حقيقي في طبقة التطبيقات، لأن كل ما يرسله المتصفح يمكن تعديله <bdi dir="ltr" class="brk">[5]</bdi>.</li><li>ثالثًا، أن تُختار آلية الاتصال بحسب الحاجة: صفحة تُقرأ مرة تُخدم بطلب <bdi dir="ltr">HTTP</bdi>، وشاشة تتحدث باستمرار تحتاج <bdi dir="ltr">WebSocket</bdi>، واستدعاء متكرر بين خدمتين يحتاج <bdi dir="ltr">gRPC.</bdi></li><li>رابعًا، أن تُنشأ الجلسات بمفتاح قصير العمر يُستبدل عند انتهائه، لأن الكوكي مفتاح لا بيانات.</li><li>خامسًا، أن يُقاس أثر الطبقات على سرعة التطبيق بعد بنائه، لأن زمن الشبكة بين الطبقات لا يظهر في مخطط التصميم.</li></ol></div>
+      </div>
+      <p class="closing">وخلاصة القول إن الهيكلية ثلاثية الطبقات قرار هندسي: من يعمل وأين، ومن يتحدث مع من، ومن يفهم هذا القرار يبني تطبيقًا يفهمه غيره بعد سنوات.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="sources">
+    <div class="wrap">
+      <div class="sec-head"><p class="sec-tag">المراجع</p><h2>المراجع والمصادر</h2></div>
+      <ol class="refs">
+<li id="ref-1"><span class="ref-n">1</span><div><p class="ref-ar">مانوس باباجيليس، «معماريات تطبيقات الويب: متعددة الطبقات (طبقتان وثلاث طبقات)، و<bdi dir="ltr">MVC</bdi>، والنمط المعماري <bdi dir="ltr">REST</bdi>»، شرائح مقرر <bdi dir="ltr">CSC309</bdi>، جامعة تورونتو.</p>
+<p class="ref-en" dir="ltr">(Web App Architectures: Multi-tier (2-tier, 3-tier), MVC, REST Architectural Style)</p>
+<a class="ref-url" dir="ltr" href="http://www.cs.toronto.edu/~mashiyat/csc309/Lectures/Web%20App%20Architectures.pdf" rel="noopener">http://www.cs.toronto.edu/~mashiyat/csc309/Lectures/Web%20App%20Architectures.pdf</a>
+</div></li>
+<li id="ref-2"><span class="ref-n">2</span><div><p class="ref-ar">باتريك مكلاناهان، «<bdi dir="ltr">11.3:</bdi> الفروق المعمارية بين الطبقتين والثلاث طبقات»، كتاب مقدمة في نظم قواعد البيانات، <bdi dir="ltr">Engineering LibreTexts</bdi>، كلية دلتا.</p>
+<p class="ref-en" dir="ltr">(11.3: Two-tier and Three-tier Architectural Distinctions) — (Introduction to Database Systems)</p>
+<a class="ref-url" dir="ltr" href="https://eng.libretexts.org/Courses/Delta_College/Introduction_to_Database_Systems/11%3A_Client_Server_Architecture/11.03%3A_Two-tier_and_Three-tier_Architectural_Distinctions" rel="noopener">https://eng.libretexts.org/Courses/Delta_College/Introduction_to_Database_Systems/11%3A_Client_Server_Architecture/11.03%3A_Two-tier_and_Three-tier_Architectural_Distinctions</a>
+</div></li>
+<li id="ref-3"><span class="ref-n">3</span><div><p class="ref-ar">أوراكل، «التطبيقات متعددة الطبقات»، كتاب كوبك الأول: مقدمة إلى منصة <bdi dir="ltr">Java EE.</bdi></p>
+<p class="ref-en" dir="ltr">(Tiered Applications) — (Your First Cup: An Introduction to the Java EE Platform)</p>
+<a class="ref-url" dir="ltr" href="https://docs.oracle.com/cd/E19798-01/821-1770/gcrkr/" rel="noopener">https://docs.oracle.com/cd/E19798-01/821-1770/gcrkr/</a>
+</div></li>
+<li id="ref-4"><span class="ref-n">4</span><div><p class="ref-ar">باتريك مكلاناهان، «<bdi dir="ltr">11.4:</bdi> الاتصال بقواعد البيانات في التطبيقات ثلاثية الطبقات»، كتاب مقدمة في نظم قواعد البيانات، <bdi dir="ltr">Engineering LibreTexts</bdi>، كلية دلتا.</p>
+<p class="ref-en" dir="ltr">(11.4: Connecting to databases in three-tier applications) — (Introduction to Database Systems)</p>
+<a class="ref-url" dir="ltr" href="https://eng.libretexts.org/Courses/Delta_College/Introduction_to_Database_Systems/11%3A_Client_Server_Architecture/11.04%3A_Connecting_to_databases_in_three-tier_applications" rel="noopener">https://eng.libretexts.org/Courses/Delta_College/Introduction_to_Database_Systems/11%3A_Client_Server_Architecture/11.04%3A_Connecting_to_databases_in_three-tier_applications</a>
+</div></li>
+<li id="ref-5"><span class="ref-n">5</span><div><p class="ref-ar"><bdi dir="ltr">MDN Web Docs</bdi>، «نظرة عامة على <bdi dir="ltr">HTTP</bdi>»، مؤسسة موزيلا.</p>
+<p class="ref-en" dir="ltr">(Overview of HTTP)</p>
+<a class="ref-url" dir="ltr" href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview" rel="noopener">https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview</a>
+</div></li>
+<li id="ref-6"><span class="ref-n">6</span><div><p class="ref-ar"><bdi dir="ltr">MDN Web Docs</bdi>، «نظرة عامة على العميل والخادم»، مؤسسة موزيلا.</p>
+<p class="ref-en" dir="ltr">(Client-server overview)</p>
+<a class="ref-url" dir="ltr" href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Client-Server_overview" rel="noopener">https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Client-Server_overview</a>
+</div></li>
+<li id="ref-7"><span class="ref-n">7</span><div><p class="ref-ar"><bdi dir="ltr">MDN Web Docs</bdi>، «واجهة <bdi dir="ltr">WebSocket</bdi> البرمجية»، مؤسسة موزيلا.</p>
+<p class="ref-en" dir="ltr">(WebSocket API (WebSockets))</p>
+<a class="ref-url" dir="ltr" href="https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API" rel="noopener">https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API</a>
+</div></li>
+<li id="ref-8"><span class="ref-n">8</span><div><p class="ref-ar">أولواسيي فاتونمولي، «كيف يتواصل العملاء والخوادم: دليل كامل عن <bdi dir="ltr">HTTP/1.1</bdi> و<bdi dir="ltr">HTTP/2</bdi> و<bdi dir="ltr">REST</bdi> و<bdi dir="ltr">WebSockets</bdi> و<bdi dir="ltr">GraphQL</bdi> و<bdi dir="ltr">gRPC</bdi> و<bdi dir="ltr">Protocol Buffers</bdi>»، <bdi dir="ltr">freeCodeCamp</bdi>، <bdi dir="ltr">23</bdi> يوليو <bdi dir="ltr">2026.</bdi></p>
+<p class="ref-en" dir="ltr">(How Clients and Servers Communicate: Full Handbook on HTTP/1.1, HTTP/2, REST, WebSockets, GraphQL, gRPC, and Protocol Buffers)</p>
+<a class="ref-url" dir="ltr" href="https://www.freecodecamp.org/news/how-clients-and-servers-communicate-handbook-http-rest-websockets-graphql-grpc-protobuf/" rel="noopener">https://www.freecodecamp.org/news/how-clients-and-servers-communicate-handbook-http-rest-websockets-graphql-grpc-protobuf/</a>
+</div></li>
+</ol>
+    </div>
+  </section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <p class="names">جودي كريم ابراهيم عبدالكريم · نورهان حسام مهدي علي الخواص · مريم اسامة يحيى · حلا أيمن عبدالله سعد</p>
+    <p>الهيكلية ثلاثية الطبقات وآليات الاتصال في تطبيقات الويب</p>
+    <p>بحث مدرسي جماعي · صحافة وإعلام الشهيد حامد عيد الثانوية · ديسمبر ٢٠٢٦</p>
+    <a class="top" href="#top">إلى الأعلى ↑</a>
+  </div>
+</footer>
+
+<script>window.STEPS = [{"n": 1, "title": "يرسل المتصفح تسجيل الدخول", "tier": "العرض", "payload": "POST /api/login", "rule": "العرض لا يكلّم البيانات", "student": "مريم", "stage": 1, "text": "يكتب الطالب رقمه وكلمة المرور ويضغط \"تسجيل الدخول\". يرسل المتصفح POST /api/login، وفيه القيمتان داخل جسم الطلب، لأن الطلب ينشئ شيئًا جديدًا هو الجلسة [5][6]."}, {"n": 2, "title": "خادم الويب يمرّر الطلب", "tier": "التطبيقات", "payload": "الطلب كما وصل", "rule": "لا يثق بالمتصفح", "student": "مريم", "stage": 1, "text": "يمرّر خادم الويب الطلب إلى طبقة التطبيقات، وهي لا تثق بالمتصفح، بل تتعامل مع القيمتين كبيانات تحتاج إلى فحص [5]."}, {"n": 3, "title": "طلب بصمة كلمة المرور", "tier": "البيانات", "payload": "SELECT password_hash", "rule": "الجيران فقط يتحدثون", "student": "مريم", "stage": 2, "text": "تطلب طبقة التطبيقات من طبقة البيانات بصمة كلمة المرور المخزنة، وهي لا ترى كلمة المرور التي كتبها الطالب أبدًا. والبيان كله سطر واحد:"}, {"n": 4, "title": "البحث بالفهرس", "tier": "البيانات", "payload": "صف الطالب", "rule": "كل طبقة تعمل وحدها", "student": "مريم", "stage": 2, "text": "تجد طبقة البيانات الصف المطلوب باستخدام الفهرس على student_id وتعيده [4]."}, {"n": 5, "title": "المقارنة وإنشاء الجلسة", "tier": "التطبيقات", "payload": "200 OK + Set-Cookie", "rule": "الفحص في التطبيقات", "student": "حلا", "stage": 1, "text": "تقارن طبقة التطبيقات البصمة بكلمة المرور، وتنشئ سجل جلسة، وتجيب بـ 200 OK مع Set-Cookie: session=8f3c. والجسم بيانات JSON صغيرة: {\"ok\": true}."}, {"n": 6, "title": "طلب الدرجات بالكوكي", "tier": "العرض", "payload": "GET /api/grades", "rule": "GET لا يغيّر بيانات", "student": "حلا", "stage": 1, "text": "يحفظ المتصفح الكوكي ويطلب الدرجات: GET /api/grades مع Cookie: session=8f3c. وطلب GET مناسب هنا لأن لا شيء يتغيّر [6]."}, {"n": 7, "title": "التحقق من الجلسة والاستعلام", "tier": "التطبيقات", "payload": "استعلام النتائج", "rule": "الجلسة في التطبيقات", "student": "مريم", "stage": 2, "text": "تبحث طبقة التطبيقات عن الجلسة، وتقرر أن هذا الطالب يحق له رؤية درجاته، ثم تستعلم جدول النتائج عن رقم الطالب هذا."}, {"n": 8, "title": "JSON ورسم الصفحة", "tier": "العرض", "payload": "application/json", "rule": "العرض يرسم فقط", "student": "مريم", "stage": 3, "text": "تعيد طبقة البيانات الصفوف، وتحوّلها طبقة التطبيقات إلى JSON بالشكل التالي، وتجيب بـ 200 OK مع Content-Type: application/json [5]. وترسم JavaScript في الصفحة الدرجات، ولو كان الكوكي غائبًا لكانت الإجابة 401."}]; window.MECHS = [{"name": "طلب HTTP واستجابته", "first": "المتصفح؛ والخادم يجيب فقط [5]", "transfer": "طريقة وترويسات ورمز حالة وجسم اختياري [5]", "best": "كل صفحة وكل استدعاء API [5]", "cost": "الخادم لا يستطيع التحدث أولًا؛ والطلبان لا يتشاركان ذاكرة [5]"}, {"name": "REST", "first": "العميل، بطريقة HTTP على عنوان مورد [8]", "transfer": "JSON في الغالب [8]", "best": "واجهات API العامة والقراءة والكتابة البسيطة [8]", "cost": "إجابات ثابتة: حقول أكثر من اللازم أو طلبات أكثر من اللازم [8]"}, {"name": "الجلسات والكوكيز", "first": "المتصفح، بإعادة مفتاح في كل طلب [5][6]", "transfer": "كوكي صغير يحمل مفتاح الجلسة [6]", "best": "إبقاء المستخدم مسجلًا للدخول بين الطلبات [5]", "cost": "المفتاح المسروق يعني دخولًا مسروقًا"}, {"name": "WebSocket", "first": "أي طرف، في أي وقت، بعد مصافحة [7]", "transfer": "رسائل بصيغة يحددها التطبيق [8]", "best": "المحادثة والنتائج المباشرة والتحرير المشترك [8]", "cost": "كل اتصال يعيش على خادم واحد؛ ولا مطابقة بين الطلب والرد [8]"}, {"name": "RPC وgRPC", "first": "العميل، باستدعاء دالة [8]", "transfer": "رسائل ثنائية متراصة من مخطط .proto [8]", "best": "استدعاءات بين الخدمات بحجم كبير [8]", "cost": "يحتاج HTTP/2؛ والمتصفحات تحتاج وسيطًا [8]"}, {"name": "GraphQL", "first": "العميل، بتسمية الحقول التي يريدها [8]", "transfer": "JSON في استعلام واحد إلى نقطة نهاية واحدة [8]", "best": "الشاشات التي تحتاج أجزاء مختلفة من البيانات نفسها [8]", "cost": "تخزين مؤقت صعب؛ والاستعلام الثقيل قد يُرهق الخادم [8]"}];</script>
+<script src="js/app.js"></script>
+</body>
+</html>

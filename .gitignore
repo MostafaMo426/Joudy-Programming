@@ -1,0 +1,12 @@
+# ملفات النظام
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# محرّرات
+.vscode/
+.idea/
+
+# لا يوجد بناء ولا اعتماديات، لكن هذه احتياطًا
+node_modules/
+dist/
